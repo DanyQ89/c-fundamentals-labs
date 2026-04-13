@@ -1,5 +1,8 @@
 #include "header.h"
 
+static int g_ignore_all = 0;
+static int g_max_asserts = 0;
+static int g_assert_cnt = 0;
 
 void SystemOpen(int max_asserts) {
     g_max_asserts = max_asserts;
@@ -21,7 +24,7 @@ int main() {
     SystemOpen(3);
 
     // 2. Test 1: normal execution (condition true)
-    printf("Test 1: condition true (assert will not trigger)\n");
+    printf("Test 1: condition true (assert will not trigger meow)\n");
     int x = 9;
     Assert(x == 10, "x should be equal to 10");
     printf("✓ Test 1 passed\n\n");
@@ -45,6 +48,12 @@ int main() {
     printf("Test 4: FatalError (should show message and return from function)\n");
     FatalError(x == 100, "FatalError: x is not equal to 100", 1);
     printf("This line will not execute if FatalError triggered\n");
+
+
+    for (;;) {
+        int i = 0;
+        Assert(i < 0);
+    }
 
     // 6. Close system
     SystemClose();

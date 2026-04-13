@@ -9,12 +9,27 @@
 #include <windows.h>
 #include <locale.h>
 
-static int g_ignore_all = 0;
-static int g_max_asserts = 0;
-static int g_assert_cnt = 0;
+
+
+
+typedef struct{
+    char* line;
+    char* file;
+    char* cond;
+    int ignore;
+}Line;
+
+typedef struct{
+    Line meow[10];
+    int cnt;
+}Meow;
+
+
+
+
 
 INT_PTR CALLBACK dialog_process(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
-int show_dialog(const char* msg, const char* file, int line);
+int show_dialog(const char* msg,char* cond, const char* file, int line);
 
 
 
@@ -27,7 +42,7 @@ int show_dialog(const char* msg, const char* file, int line);
                 MessageBoxA(NULL, "Too many asserts", "Fatal", MB_OK | MB_ICONERROR); \
                 exit(1); \
             } \
-            int res = show_dialog(message, __FILE__, __LINE__); \
+            int res = show_dialog(message, condition, __FILE__, __LINE__); \
             if (res == IDABORT) exit(1); \
             else if (res == IDIGNORE) g_ignore_all = 1; \
         } \
