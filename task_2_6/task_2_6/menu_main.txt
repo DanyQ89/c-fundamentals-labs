@@ -1,0 +1,226 @@
+MenuBegin
+WindowBegin
+	Position=(100,100)
+	Color=50,50,55
+WindowEnd
+
+; ====== Файловые операции (треугольник) ======
+ButtonBegin
+	Position=(20,20)
+	Size=90,36
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=New
+	HiddenName=New
+ButtonEnd
+ButtonBegin
+	Position=(120,20)
+	Size=90,36
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Open
+	HiddenName=Open
+ButtonEnd
+ButtonBegin
+	Position=(70,70)
+	Size=90,36
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Save
+	HiddenName=Save
+ButtonEnd
+
+; ====== Цветовая палитра 3x3 (яркие, насыщенные) ======
+ButtonBegin
+	Position=(250,20)
+	Size=42,42
+	Color=255,40,40
+	HighlightColor=255,100,100
+	Name= 
+	HiddenName=Red
+ButtonEnd
+ButtonBegin
+	Position=(297,20)
+	Size=42,42
+	Color=255,140,20
+	HighlightColor=255,180,80
+	Name= 
+	HiddenName=Orange
+ButtonEnd
+ButtonBegin
+	Position=(344,20)
+	Size=42,42
+	Color=255,255,30
+	HighlightColor=255,255,120
+	Name= 
+	HiddenName=Yellow
+ButtonEnd
+ButtonBegin
+	Position=(250,67)
+	Size=42,42
+	Color=40,255,40
+	HighlightColor=120,255,120
+	Name= 
+	HiddenName=Green
+ButtonEnd
+ButtonBegin
+	Position=(297,67)
+	Size=42,42
+	Color=30,200,255
+	HighlightColor=100,230,255
+	Name= 
+	HiddenName=Cyan
+ButtonEnd
+ButtonBegin
+	Position=(344,67)
+	Size=42,42
+	Color=50,50,255
+	HighlightColor=120,120,255
+	Name= 
+	HiddenName=Blue
+ButtonEnd
+ButtonBegin
+	Position=(250,114)
+	Size=42,42
+	Color=200,40,255
+	HighlightColor=230,100,255
+	Name= 
+	HiddenName=Purple
+ButtonEnd
+ButtonBegin
+	Position=(297,114)
+	Size=42,42
+	Color=20,20,25
+	HighlightColor=60,60,70
+	Name= 
+	HiddenName=Black
+ButtonEnd
+ButtonBegin
+	Position=(344,114)
+	Size=42,42
+	Color=235,235,240
+	HighlightColor=255,255,255
+	Name= 
+	HiddenName=White
+ButtonEnd
+
+; ====== Инструменты (карандаш, ластик) и размеры ======
+ButtonBegin
+	Position=(440,20)
+	Size=90,36
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Pencil
+	HiddenName=Pencil
+ButtonEnd
+ButtonBegin
+	Position=(540,20)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=1px
+	HiddenName=1px
+ButtonEnd
+ButtonBegin
+	Position=(600,20)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=3px
+	HiddenName=3px
+ButtonEnd
+ButtonBegin
+	Position=(660,20)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=5px
+	HiddenName=5px
+ButtonEnd
+ButtonBegin
+	Position=(720,20)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=7px
+	HiddenName=7px
+ButtonEnd
+
+ButtonBegin
+	Position=(440,70)
+	Size=90,36
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Eraser
+	HiddenName=Eraser
+ButtonEnd
+ButtonBegin
+	Position=(540,70)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=E1px
+	HiddenName=E1px
+ButtonEnd
+ButtonBegin
+	Position=(600,70)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=E3px
+	HiddenName=E3px
+ButtonEnd
+ButtonBegin
+	Position=(660,70)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=E5px
+	HiddenName=E5px
+ButtonEnd
+ButtonBegin
+	Position=(720,70)
+	Size=55,36
+	Color=60,60,70
+	HighlightColor=100,150,220
+	Name=E7px
+	HiddenName=E7px
+ButtonEnd
+
+; ====== Фигуры ======
+ButtonBegin
+	Position=(830,20)
+	Size=100,42
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Line
+	HiddenName=Line
+ButtonEnd
+ButtonBegin
+	Position=(830,70)
+	Size=100,42
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Rect
+	HiddenName=Rect
+ButtonEnd
+ButtonBegin
+	Position=(830,120)
+	Size=100,42
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Circle
+	HiddenName=Circle
+ButtonEnd
+
+; ====== Заливка ======
+ButtonBegin
+	Position=(250,175)
+	Size=136,36
+	Color=70,70,80
+	HighlightColor=100,150,220
+	Name=Fill
+	HiddenName=Fill
+ButtonEnd
+
+MenuEnd

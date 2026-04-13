@@ -57,24 +57,7 @@ enum {
     QUIT = SDL_SCANCODE_ESCAPE
 };
 
-//main
-App SystemOpen(void);
-void SystemClose(SDL_Renderer* render, SDL_Window* window);
 
-
-// draw
-void draw_first(SDL_Renderer* ren);
-void draw_button(SDL_Renderer* ren, Button button, bool focused);
-void make_window(SDL_Window* AppWindow, SDL_Renderer* ren, Window window);
-void show_window(SDL_Renderer* ren);
-void draw_buttons(SDL_Renderer* ren, ButtonsList buttons, int focused, SDL_Color c);
-// interaction
-Command_pressed get_command(const Uint8* keystate);
-char* SystemUpdate(SDL_Window* window, SDL_Renderer* ren, Menu menu);
-
-//parsing
-void SystemRelease(Menu* menu);
-Menu SystemInitialise(char* filename);
 
 
 #endif
