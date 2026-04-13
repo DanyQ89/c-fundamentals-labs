@@ -6,10 +6,10 @@
 
 	<ItemDefinitionGroup>
 		<ClCompile>
-			<AdditionalIncludeDirectories>C:\Users\user\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\include;C:\Users\user\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\SDL2_ttf-2.24.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+			<AdditionalIncludeDirectories>F:\ProgramFilesX\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\include;F:\ProgramFilesX\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\SDL2_ttf-2.24.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
 		</ClCompile>
 		<Link>
-			<AdditionalLibraryDirectories>C:\Users\user\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\lib\x64;C:\Users\user\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\SDL2_ttf-2.24.0\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+			<AdditionalLibraryDirectories>F:\ProgramFilesX\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\lib\x64;F:\ProgramFilesX\Codes\SDL2-devel-2.24.0-VC\SDL2-2.24.0\SDL2_ttf-2.24.0\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
 			<AdditionalDependencies>SDL2.lib;SDL2main.lib;SDL2_ttf.lib;%(AdditionalDependencies)</AdditionalDependencies>
 		</Link>
 	</ItemDefinitionGroup>
