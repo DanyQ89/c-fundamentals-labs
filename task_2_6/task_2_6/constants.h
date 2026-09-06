@@ -11,8 +11,8 @@
 #include <SDL_ttf.h>
 
 #define WINDOW_WIDTH 1000
-#define WINDOW_HEIGHT 1000
-#define CANVAS_HEIGHT 600
+#define WINDOW_HEIGHT 600
+#define CANVAS_HEIGHT 400
 #define CANVAS_WIDTH 900
 #define CANVAS_X 50
 #define CANVAS_Y 300

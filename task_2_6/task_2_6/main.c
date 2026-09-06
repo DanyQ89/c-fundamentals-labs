@@ -5,7 +5,7 @@
 #include "constants.h"
 #include "functions.h"
 
-App SystemOpen() {
+App SystemOpen(void) {
     App app = { NULL, NULL };
 
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
@@ -13,14 +13,8 @@ App SystemOpen() {
         return app;
     }
 
-
-
-    // окно
-
     app.window = SDL_CreateWindow(
         "Meow meow",
-        //SDL_WINDOWPOS_CENTERED,
-        //SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_UNDEFINED,
         SDL_WINDOWPOS_UNDEFINED,
         WINDOW_WIDTH,
@@ -28,31 +22,25 @@ App SystemOpen() {
         0
     );
 
-    // создает для ускорения работы окна и показывает его
     Uint32 render_flags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC;
-    //Uint32 render_flags = SDL_RENDERER_PRESENTVSYNC;
-
-    app.renderer = SDL_CreateRenderer(app.window, -1,
-        render_flags);
+    app.renderer = SDL_CreateRenderer(app.window, -1, render_flags);
 
     if (app.window == NULL || app.renderer == NULL) {
-        printf("Ошибка при создании файла");
+        printf("Ошибка при создании окна или рендера\n");
         return app;
     }
     return app;
 }
 
 void SystemClose(SDL_Renderer* render, SDL_Window* window) {
+    close_fonts();
     TTF_Quit();
-    SDL_DestroyRenderer(render);
-    SDL_DestroyWindow(window);
+    if (render) SDL_DestroyRenderer(render);
+    if (window) SDL_DestroyWindow(window);
     SDL_Quit();
 }
 
-int main() {
-    char* menu_main_filename = "./menu_main.txt";
-
-    
+int main(int argc, char* argv[]) {
     if (TTF_Init() == -1) {
         printf("TTF_Init Error: %s\n", TTF_GetError());
         return 1;
@@ -61,12 +49,21 @@ int main() {
     init_fonts();
     App app = SystemOpen();
 
+    // Проверяем оба возможных пути к конфигу меню
+    char* menu_main_filename = "../task_2_6/menu_main.txt";
+    FILE* check = fopen(menu_main_filename, "r");
+    if (!check) {
+        menu_main_filename = "./menu_main.txt";
+    } else {
+        fclose(check);
+    }
 
     Menu main_menu = SystemInitialise(menu_main_filename);
 
     SystemUpdate(app.window, app.renderer, main_menu);
 
     SystemRelease(&main_menu);
+    SystemClose(app.renderer, app.window);
 
     return 0;
 }

@@ -3,13 +3,15 @@
 #include <stdbool.h>
 #include <ctype.h>
 #include <assert.h>
-#include <windows.h>
+// #include <windows.h>
 #include <locale.h>
 #include "types.h"
 #include <SDL.h>
 #include <stdlib.h>
 #include "constants.h"
 #include "functions.h"
+#define strtok_s strtok_r
+#define strcpy_s(dest, size, src) snprintf(dest, size, "%s", src)
 
 char* trim(char* str) {
 	if (str == NULL) {
