@@ -6,7 +6,7 @@ Collection of university C programming coursework focused on modular C architect
 
 | Module | Focus Area |
 | :--- | :--- |
-| `task_1`, `task_1_2`, `task_2` | Core C syntax, control flow, arrays, and unit testing |
+| `task_1`, `task_2_1`, `task_2` | Core C syntax, control flow, arrays, and unit testing |
 | `task_2_2` – `task_2_6` | Multi-file C applications with **SDL2**: custom canvas rendering, input handling, file parsing, and error handling |
 | `task_3`, `task_5` | Algorithms and low-level C exercises |
 | `task_6`, `task_7` | Custom buffer implementation and modular header/source separation |
