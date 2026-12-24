@@ -4,43 +4,43 @@ Collection of university C programming coursework covering low-level memory mana
 
 ## Highlights
 
-- **Buddy System Memory Allocator (`task_7`)** — power-of-two block splitting and coalescing driven by command scripts (`malloc`, `free`, `print`).
-- **Custom Buffered I/O (`task_6`)** — custom `open` / `read` / `write` / `close` wrappers for buffered file copying.
-- **Modular SDL2 Applications (`task_2_2` – `task_2_6`)** — multi-file C architecture separating canvas rendering, input handling, parsing, and core logic.
+- **Buddy System Memory Allocator (`07-buddy-allocator`)** — power-of-two block splitting and recursive coalescing driven by command scripts (`malloc`, `free`, `print`).
+- **Custom Buffered I/O (`06-buffered-io`)** — custom `open` / `read` / `write` / `close` wrappers for buffered file copying.
+- **Modular SDL2 Applications (`09-sierpinski-curve` – `13-raster-paint`)** — multi-file C architecture separating canvas rendering, input handling, parsing, and core logic.
 
 ## Repository Structure
 
 ### Systems, Memory & Low-Level C
 | Directory | Task | Summary |
 | :--- | :--- | :--- |
-| `task_7` | Buddy System Allocator | Power-of-two block splitting on allocation and recursive buddy coalescing on free |
-| `task_6` | Buffered File I/O | Custom `open`/`read`/`write`/`close` buffered file copy implementation |
-| `task_3` | Bitwise Manipulation | Symmetric bit reversal with decimal, binary, and hex output |
-| `task_2_5` | Error Handling System | Custom `Assert` WinAPI dialog and `FatalError` exit-code reporting |
+| `07-buddy-allocator` | Buddy System Allocator | Power-of-two block splitting on allocation and recursive buddy coalescing on free |
+| `06-buffered-io` | Buffered File I/O | Custom `open`/`read`/`write`/`close` buffered file copy implementation |
+| `03-bit-reversal` | Bitwise Manipulation | Symmetric bit reversal with decimal, binary, and hex output |
+| `12-error-handling` | Error Handling System | Custom `Assert` WinAPI dialog and `FatalError` exit-code reporting |
 
 ### Algorithms, Parsing & CLI
 | Directory | Task | Summary |
 | :--- | :--- | :--- |
-| `task_1` | String Tokenization | Counting and comparing digit vs. operator groups in strings |
-| `task_2_1` | File Search by Mask | Directory file search by wildcard masks with deduplication |
-| `task_2` | Text Justification | File-based 26-char width text alignment, space distribution, and line wrapping |
+| `01-string-groups` | String Tokenization | Counting and comparing digit vs. operator groups in strings |
+| `02-text-justification` | Text Justification | File-based 26-char width text alignment, space distribution, and line wrapping |
+| `08-file-search-mask` | File Search by Mask | Directory file search by wildcard masks with deduplication |
 
 ### Modular SDL2 Graphics
 | Directory | Task | Summary |
 | :--- | :--- | :--- |
-| `task_2_2` | Sierpiński Curve | Interactive recursive fractal rendering with dynamic iteration control |
-| `task_2_3` | Config-Driven Menu | UI menu parsed from text config, keyboard-navigated in SDL2 |
-| `task_2_4` | Arkanoid | Paddle/ball/brick collision engine, lives, and level progression |
-| `task_2_6` | Raster Paint Editor | Brush, eraser, shapes, color palette, and BMP load/save |
-| `task_4` | Chessboard Parity | Interactive square selection and color parity highlighting |
-| `task_5` | Fading Trail Motion | Moving point with alpha-blended fading trail |
+| `04-chessboard-parity` | Chessboard Parity | Interactive square selection and color parity highlighting |
+| `05-fading-trail` | Fading Trail Motion | Moving point with alpha-blended fading trail |
+| `09-sierpinski-curve` | Sierpiński Curve | Interactive recursive fractal rendering with dynamic iteration control |
+| `10-sdl2-menu` | Config-Driven Menu | UI menu parsed from text config, keyboard-navigated in SDL2 |
+| `11-arkanoid` | Arkanoid | Paddle/ball/brick collision engine, lives, and level progression |
+| `13-raster-paint` | Raster Paint Editor | Brush, eraser, shapes, color palette, and BMP load/save |
 
 ## Build Example (GCC)
 
 ```bash
 # Buddy System allocator
-gcc -Wall -Wextra -O2 task_7/*.c -o task_7/buddy_alloc
+gcc -Wall -Wextra -O2 07-buddy-allocator/*.c -o buddy_alloc
 
 # Custom buffered I/O
-gcc -Wall -Wextra -O2 task_6/*.c -o task_6/buffered_io
+gcc -Wall -Wextra -O2 06-buffered-io/*.c -o buffered_io
 ```

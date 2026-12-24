@@ -10,3 +10,5 @@ Debug/
 Release/
 *.vcxproj*
 *.sln*
+
+*.props
