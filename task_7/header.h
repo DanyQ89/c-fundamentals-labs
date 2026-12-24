@@ -1,4 +1,4 @@
-#pragma warning(disable:4996)
+п»ї#pragma warning(disable:4996)
 #pragma once
 #include <stddef.h>
 #include <stdbool.h>
@@ -25,10 +25,10 @@ typedef struct FreeList {
     int count;
 } FreeList;
 
-// Объявления функций
+// РћР±СЉСЏРІР»РµРЅРёСЏ С„СѓРЅРєС†РёР№
 void* malloc_buddy(int size);
 void free_buddy(void* ptr);
 void init_memory(void); 
 int make_weight(int num);
-void solve_the_line(char* line);
+void process_command(char* line);
 void print_memory_state();

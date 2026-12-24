@@ -1,4 +1,4 @@
-#include <stdio.h>
+﻿#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
@@ -50,7 +50,7 @@ void print_str(char* s, int lenn, int spaces) {
 	return NULL;
 }
 
-char* do_the_deal(char* s) {
+char* justify_line(char* s) {
 	int space_cnt = 0;
 	char* ost = malloc(1);
 	ost[0] = '\0';
@@ -304,7 +304,7 @@ int main() {
 				new_string = temp;
 			}
 
-			meow = do_the_deal(new_string);
+			meow = justify_line(new_string);
 		}
 	}
 
@@ -314,7 +314,7 @@ int main() {
 		if (strcmp(meow, "null") == 0) {
 			break;
 		}
-		meow = do_the_deal(meow);
+		meow = justify_line(meow);
 		len_meow = strlen(meow);
 	}
 
@@ -329,3 +329,4 @@ int main() {
 
 	return 0;
 }
+

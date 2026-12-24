@@ -1,4 +1,4 @@
-#include <stdio.h>
+﻿#include <stdio.h>
 #include <string.h>
 #include "header.h"
 //#include "dirty_business.c"
@@ -16,7 +16,7 @@ int main() {
     char line[256];
 
     while (fgets(line, sizeof(line), file)) {
-        solve_the_line(line);
+        process_command(line);
     }
 
     fclose(file);

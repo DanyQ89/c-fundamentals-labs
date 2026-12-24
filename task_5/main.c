@@ -1,4 +1,4 @@
-#include <SDL.h>
+﻿#include <SDL.h>
 #include <stdio.h>
 #include <stdbool.h>
 #include <math.h>
@@ -61,7 +61,7 @@ void pp(SDL_Renderer* ren, int x, int y) {
     SDL_RenderDrawPoint(ren, x, y);
 }
 
-void make_it_darker(SDL_Renderer* ren, SDL_Color color) {
+void fade_background(SDL_Renderer* ren, SDL_Color color) {
     SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
 
     SDL_SetRenderDrawColor(ren, color.r, color.g, color.b, opacity);
@@ -75,7 +75,7 @@ void make_it_darker(SDL_Renderer* ren, SDL_Color color) {
 
 
 void draw_w_point(SDL_Renderer* ren, int x, int y, int d, SDL_Color color) {
-    //make_it_darker(ren, color_render);
+    //fade_background(ren, color_render);
 
     int r = d / 2;
 
@@ -116,7 +116,7 @@ App init() {
         return app;
     }
 
-    // окно
+    // РѕРєРЅРѕ
 
     app.window = SDL_CreateWindow(
         "Moving point",
@@ -129,7 +129,7 @@ App init() {
         0
     );
 
-    // создает для ускорения работы окна и показывает его
+    // СЃРѕР·РґР°РµС‚ РґР»СЏ СѓСЃРєРѕСЂРµРЅРёСЏ СЂР°Р±РѕС‚С‹ РѕРєРЅР° Рё РїРѕРєР°Р·С‹РІР°РµС‚ РµРіРѕ
     Uint32 render_flags = SDL_RENDERER_ACCELERATED;
     //Uint32 render_flags = SDL_RENDERER_PRESENTVSYNC;
 
@@ -237,11 +237,11 @@ int main() {
             now_pos = update.now_pos;
             now_d = update.now_diameter;
 
-            // след делаем шире
+            // СЃР»РµРґ РґРµР»Р°РµРј С€РёСЂРµ
             draw_w_point(ren, update.last_pos.x, update.last_pos.y, now_d, color_circle);
-            make_it_darker(ren, color_render);
+            fade_background(ren, color_render);
 
-            // наст эл
+            // РЅР°СЃС‚ СЌР»
             draw_w_point(ren, now_pos.x, now_pos.y, diameter, color_circle);
             SDL_RenderPresent(ren);
         }
@@ -254,3 +254,4 @@ int main() {
     SDL_Quit();
     return 0;
 }
+

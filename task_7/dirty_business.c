@@ -372,7 +372,7 @@ void print_memory_state() {
     printf("=================================================\n\n");
 }
 
-void solve_the_line(char* line) {
+void process_command(char* line) {
     char command[20] = { 0 };
     int size;
 
@@ -403,3 +403,4 @@ void solve_the_line(char* line) {
     }
 
 }
+

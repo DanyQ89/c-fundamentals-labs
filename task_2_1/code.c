@@ -1,15 +1,15 @@
-#include <stdio.h>
+﻿#include <stdio.h>
 #include <locale.h>
 #include <windows.h>
 #include <io.h>
 #define MAX_SIZE 100
 
-void pline() {
+void print_newline() {
 	printf("\n");
 }
 
 void print_help() {
-	printf("Вот схема:\nmain.exe [каталог] [маска(можно сколько угодно)]\n");
+	printf("Р’РѕС‚ СЃС…РµРјР°:\nmain.exe [РєР°С‚Р°Р»РѕРі] [РјР°СЃРєР°(РјРѕР¶РЅРѕ СЃРєРѕР»СЊРєРѕ СѓРіРѕРґРЅРѕ)]\n");
 }
 
 
@@ -28,7 +28,7 @@ int main(int argc, char *argv[]) {
 	SetConsoleOutputCP(1251);
 	SetConsoleCP(1251);
 
-	pline();
+	print_newline();
 
 	if (argc == 2 && (strcmp(argv[1], "/?") == 0 || strcmp(argv[1], "-?") == 0)) {
 		print_help();
@@ -36,9 +36,9 @@ int main(int argc, char *argv[]) {
 	}
 
 	if (argc < 3) {
-		printf("Слишком мало параметров (нужно минимум 2 не считая .exe) \n");
+		printf("РЎР»РёС€РєРѕРј РјР°Р»Рѕ РїР°СЂР°РјРµС‚СЂРѕРІ (РЅСѓР¶РЅРѕ РјРёРЅРёРјСѓРј 2 РЅРµ СЃС‡РёС‚Р°СЏ .exe) \n");
 		print_help();
-		return 1; // нужно для тестов
+		return 1; // РЅСѓР¶РЅРѕ РґР»СЏ С‚РµСЃС‚РѕРІ
 	}
 
 
@@ -56,7 +56,7 @@ int main(int argc, char *argv[]) {
 		sprintf(need, "%s/%s", catalog, argv[i]);
 
 
-		// не int, так как при успехе выдает большой указатель
+		// РЅРµ int, С‚Р°Рє РєР°Рє РїСЂРё СѓСЃРїРµС…Рµ РІС‹РґР°РµС‚ Р±РѕР»СЊС€РѕР№ СѓРєР°Р·Р°С‚РµР»СЊ
 		intptr_t res = _findfirst(need, &file);
 
 		if (res == -1) {
@@ -86,7 +86,7 @@ int main(int argc, char *argv[]) {
 		}
 	}
 	else {
-		printf("Ничего не найдено");
+		printf("РќРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ");
 	}
 
 	return 0;
@@ -94,3 +94,4 @@ int main(int argc, char *argv[]) {
 
 
 //F:\ProgramFilesX\Codes
+
