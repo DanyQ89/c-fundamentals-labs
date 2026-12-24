@@ -1,28 +1,12 @@
-# Visual Studio
+﻿*.o
+*.obj
+*.exe
+*.out
+*.pdb
+*.ilk
 .vs/
-*.ipch
-*.db
-*.db-shm
-*.db-wal
-*.vsidx
-*.wsuo
-*.opendb
-*.VC.db
-applicationhost.config
-ProjectSettings.json
-VSWorkspaceState.json
-CppProperties.json
+x64/
 Debug/
 Release/
-x64/
-*.exe
-*.obj
-*.log
-*.tlog
-*.props
-# VS Code
-.vscode/
-
-# Пользовательские файлы
-*.user
-*.props
+*.vcxproj*
+*.sln*
