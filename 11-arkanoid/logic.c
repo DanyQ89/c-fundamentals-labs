@@ -59,8 +59,8 @@ void launch_balls(BallList* balls) {
 
     for (int i = 0; i < balls->count; i++) {
     
-        // Система координат повернута на 90 градусов относительно обычной, поэтому синус и косинус меняются местами
-        balls->balls_list[i].velocity.x = -(int)(speed * sin(angle)); // - чтобы летел вправо
+        // РЎРёСЃС‚РµРјР° РєРѕРѕСЂРґРёРЅР°С‚ РїРѕРІРµСЂРЅСѓС‚Р° РЅР° 90 РіСЂР°РґСѓСЃРѕРІ РѕС‚РЅРѕСЃРёС‚РµР»СЊРЅРѕ РѕР±С‹С‡РЅРѕР№, РїРѕСЌС‚РѕРјСѓ СЃРёРЅСѓСЃ Рё РєРѕСЃРёРЅСѓСЃ РјРµРЅСЏСЋС‚СЃСЏ РјРµСЃС‚Р°РјРё
+        balls->balls_list[i].velocity.x = -(int)(speed * sin(angle)); // - С‡С‚РѕР±С‹ Р»РµС‚РµР» РІРїСЂР°РІРѕ
         balls->balls_list[i].velocity.y = (int)(speed * cos(angle));
         //printf("%d %d", balls->balls_list[i].velocity.x, balls->balls_list[i].velocity.y);
 
@@ -92,7 +92,7 @@ void remove_balls(BallList* balls, BlockList* blocks, bool* ball_released, int* 
     }
 
     for (int i = new_cnt; i < balls->count; i++) {
-        // &balls потому что передаем указатель который нужно очистить, а не значение 
+        // &balls РїРѕС‚РѕРјСѓ С‡С‚Рѕ РїРµСЂРµРґР°РµРј СѓРєР°Р·Р°С‚РµР»СЊ РєРѕС‚РѕСЂС‹Р№ РЅСѓР¶РЅРѕ РѕС‡РёСЃС‚РёС‚СЊ, Р° РЅРµ Р·РЅР°С‡РµРЅРёРµ 
         memset(&balls->balls_list[i], 0, sizeof(Ball));
     }
 
@@ -224,7 +224,7 @@ char* update_game(BallList* balls, BlockList* blocks, bool* ball_released, int* 
         return "next level";
     }
     if (*ball_released) {
-        for (int step = 0; step < STEPS_CHECK; step++) {  // 4 микро-шага за кадр
+        for (int step = 0; step < STEPS_CHECK; step++) {  // 4 РјРёРєСЂРѕ-С€Р°РіР° Р·Р° РєР°РґСЂ
             move_balls(balls);  
             check_balls_collision(balls, blocks);  
         }

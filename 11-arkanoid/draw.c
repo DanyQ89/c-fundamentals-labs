@@ -70,7 +70,7 @@ void draw_text(SDL_Renderer* ren, const char* text, int x, int y, int width, int
     int text_width, text_height;
     TTF_SizeText(font, text, &text_width, &text_height);
 
-    // Исправленная формула центрирования
+    // РСЃРїСЂР°РІР»РµРЅРЅР°СЏ С„РѕСЂРјСѓР»Р° С†РµРЅС‚СЂРёСЂРѕРІР°РЅРёСЏ
     new_x = x + (width - text_width) / 2;
     new_y = y + (height - text_height) / 2;
 

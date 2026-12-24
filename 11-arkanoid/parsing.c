@@ -3,9 +3,7 @@
 #include <stdbool.h>
 #include <ctype.h>
 #include <assert.h>
-#ifdef _WIN32
 #include <windows.h>
-#endif
 #include <locale.h>
 #include <SDL.h>
 #include <stdlib.h>
@@ -33,16 +31,16 @@ Menu SystemInitialize(char* filename) {
 	char* eq = "=";
 	char* comma = ",";
 	char* none = "";
-	// инициализировать можно и так и memset
+	// РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°С‚СЊ РјРѕР¶РЅРѕ Рё С‚Р°Рє Рё memset
 	Menu menu = { 0 };
 	ButtonList buttons_list = { 0 };
 
 
 	while (fgets(line, sizeof(line), file)) {
-		// поиск первого вхождения в строку и замена нулем
+		// РїРѕРёСЃРє РїРµСЂРІРѕРіРѕ РІС…РѕР¶РґРµРЅРёСЏ РІ СЃС‚СЂРѕРєСѓ Рё Р·Р°РјРµРЅР° РЅСѓР»РµРј
 		line[strcspn(line, "\n")] = 0;
 
-		// при совпадении строк выдает 0
+		// РїСЂРё СЃРѕРІРїР°РґРµРЅРёРё СЃС‚СЂРѕРє РІС‹РґР°РµС‚ 0
 		if (!strcmp(line, "MenuBegin")) {
 
 			while (fgets(line, sizeof(line), file)) {
@@ -58,7 +56,7 @@ Menu SystemInitialize(char* filename) {
 				if (!strcmp(line, "WindowBegin")) {
 					Window window;
 
-					// очищает память в окне 
+					// РѕС‡РёС‰Р°РµС‚ РїР°РјСЏС‚СЊ РІ РѕРєРЅРµ 
 					memset(&window, 0, sizeof(Window));
 
 					while (fgets(line, sizeof(line), file)) {
@@ -74,10 +72,10 @@ Menu SystemInitialize(char* filename) {
 						char* value = trim(strtok_s(NULL, none, &context));
 
 						if (!strcmp(key, "Position")) {
-							// куда копировать, указатель на новую строку т.е. строку со сдвигом, длина новой строки + нулевой элемент
+							// РєСѓРґР° РєРѕРїРёСЂРѕРІР°С‚СЊ, СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РЅРѕРІСѓСЋ СЃС‚СЂРѕРєСѓ С‚.Рµ. СЃС‚СЂРѕРєСѓ СЃРѕ СЃРґРІРёРіРѕРј, РґР»РёРЅР° РЅРѕРІРѕР№ СЃС‚СЂРѕРєРё + РЅСѓР»РµРІРѕР№ СЌР»РµРјРµРЅС‚
 							memmove(value, value + 1, strlen(value + 1) + 1);
 
-							// сдвигаем на элемент влево и ставим туда ноль, чтобы строки видели конец там
+							// СЃРґРІРёРіР°РµРј РЅР° СЌР»РµРјРµРЅС‚ РІР»РµРІРѕ Рё СЃС‚Р°РІРёРј С‚СѓРґР° РЅРѕР»СЊ, С‡С‚РѕР±С‹ СЃС‚СЂРѕРєРё РІРёРґРµР»Рё РєРѕРЅРµС† С‚Р°Рј
 							value[strlen(value) - 1] = '\0';
 
 							char* pos_context = NULL;
@@ -204,10 +202,10 @@ BlockList LevelInitialize(char* filename) {
 	BlockList block_list = { 0 };
 
 	while (fgets(line, sizeof(line), file)) {
-		// поиск первого вхождения в строку и замена нулем
+		// РїРѕРёСЃРє РїРµСЂРІРѕРіРѕ РІС…РѕР¶РґРµРЅРёСЏ РІ СЃС‚СЂРѕРєСѓ Рё Р·Р°РјРµРЅР° РЅСѓР»РµРј
 		line[strcspn(line, "\n")] = 0;
 
-		// при совпадении строк выдает 0
+		// РїСЂРё СЃРѕРІРїР°РґРµРЅРёРё СЃС‚СЂРѕРє РІС‹РґР°РµС‚ 0
 		if (!strcmp(line, "LevelStart")) {
 
 			while (fgets(line, sizeof(line), file)) {
@@ -225,7 +223,7 @@ BlockList LevelInitialize(char* filename) {
 				if (!strcmp(line, "BlockBegin")) {
 					Block block;
 
-					// очищает память в окне 
+					// РѕС‡РёС‰Р°РµС‚ РїР°РјСЏС‚СЊ РІ РѕРєРЅРµ 
 					memset(&block, 0, sizeof(Block));
 
 					while (fgets(line, sizeof(line), file)) {
@@ -243,10 +241,10 @@ BlockList LevelInitialize(char* filename) {
 						char* value = trim(strtok_s(NULL, none, &context));
 
 						if (!strcmp(key, "Position")) {
-							// куда копировать, указатель на новую строку т.е. строку со сдвигом, длина новой строки + нулевой элемент
+							// РєСѓРґР° РєРѕРїРёСЂРѕРІР°С‚СЊ, СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РЅРѕРІСѓСЋ СЃС‚СЂРѕРєСѓ С‚.Рµ. СЃС‚СЂРѕРєСѓ СЃРѕ СЃРґРІРёРіРѕРј, РґР»РёРЅР° РЅРѕРІРѕР№ СЃС‚СЂРѕРєРё + РЅСѓР»РµРІРѕР№ СЌР»РµРјРµРЅС‚
 							memmove(value, value + 1, strlen(value + 1) + 1);
 
-							// сдвигаем на элемент влево и ставим туда ноль, чтобы строки видели конец там
+							// СЃРґРІРёРіР°РµРј РЅР° СЌР»РµРјРµРЅС‚ РІР»РµРІРѕ Рё СЃС‚Р°РІРёРј С‚СѓРґР° РЅРѕР»СЊ, С‡С‚РѕР±С‹ СЃС‚СЂРѕРєРё РІРёРґРµР»Рё РєРѕРЅРµС† С‚Р°Рј
 							value[strlen(value) - 1] = '\0';
 
 							char* pos_context = NULL;
@@ -275,10 +273,10 @@ BlockList LevelInitialize(char* filename) {
 						}
 
 						if (!strcmp(key, "Size")) {
-							// куда копировать, указатель на новую строку т.е. строку со сдвигом, длина новой строки + нулевой элемент
+							// РєСѓРґР° РєРѕРїРёСЂРѕРІР°С‚СЊ, СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РЅРѕРІСѓСЋ СЃС‚СЂРѕРєСѓ С‚.Рµ. СЃС‚СЂРѕРєСѓ СЃРѕ СЃРґРІРёРіРѕРј, РґР»РёРЅР° РЅРѕРІРѕР№ СЃС‚СЂРѕРєРё + РЅСѓР»РµРІРѕР№ СЌР»РµРјРµРЅС‚
 							memmove(value, value + 1, strlen(value + 1) + 1);
 
-							// сдвигаем на элемент влево и ставим туда ноль, чтобы строки видели конец там
+							// СЃРґРІРёРіР°РµРј РЅР° СЌР»РµРјРµРЅС‚ РІР»РµРІРѕ Рё СЃС‚Р°РІРёРј С‚СѓРґР° РЅРѕР»СЊ, С‡С‚РѕР±С‹ СЃС‚СЂРѕРєРё РІРёРґРµР»Рё РєРѕРЅРµС† С‚Р°Рј
 							value[strlen(value) - 1] = '\0';
 
 							char* pos_context = NULL;
