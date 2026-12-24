@@ -1,7 +1,9 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <sys/types.h>
 #include <locale.h>
 #define len_of_str 26
@@ -204,8 +206,10 @@ char* justify_line(char* s) {
 }
 
 int main() {
+	#ifdef _WIN32
 	SetConsoleOutputCP(1251);
 	SetConsoleCP(1251);
+	#endif
 	//setlocale(LC_ALL, "ru_RU.UTF-8");
 	//char* name = "F:/ProgramFilesX/Codes/meow_c/Project1/Project1/example.txt";
 
@@ -213,7 +217,7 @@ int main() {
 
 	char name[256];
 	printf("type filename: ");
-	scanf_s("%255s", name, (unsigned)sizeof(name));
+	scanf("%255s", name);
 
 	FILE* file = fopen(name, "r");
 	if (file == NULL) {

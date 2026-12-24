@@ -1,12 +1,14 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <string.h>
 #include "header.h"
 //#include "dirty_business.c"
 #define num 1000
 
 int main() {
+    #ifdef _WIN32
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
+    #endif
     FILE* file = fopen("test.txt", "r");
     if (!file) {
         printf("Cannot open test file\n");

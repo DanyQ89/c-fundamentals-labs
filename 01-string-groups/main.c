@@ -3,7 +3,9 @@
 #include <stdbool.h>
 #include <ctype.h>
 #include <assert.h>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <locale.h>
 
 
@@ -114,8 +116,10 @@ bool func(const char* s)
 
 
 int main() {
+    #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
+    #endif
     //setlocale(LC_ALL, "ru_RU.UTF-8");
 	setlocale(LC_ALL, "Russian");
 

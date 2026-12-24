@@ -78,7 +78,7 @@ int main() {
 	int a;
 
 	printf("Введите число: ");
-	scanf_s("%d", &a);
+	scanf("%d", &a);
 
 	int first, second;
 

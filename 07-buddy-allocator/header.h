@@ -1,4 +1,4 @@
-﻿#pragma warning(disable:4996)
+#pragma warning(disable:4996)
 #pragma once
 #include <stddef.h>
 #include <stdbool.h>
