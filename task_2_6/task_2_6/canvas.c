@@ -1,4 +1,4 @@
-#include "types.h"
+﻿#include "types.h"
 #include "constants.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -34,10 +34,10 @@ void canvas_draw_pixel(Canvas* canvas, int x, int y, SDL_Color color) {
     }
 }
 
-void canvas_draw_line(Canvas* canvas, int x1, int y1, int x2, int y2, SDL_Color color) { // алгоритм Брезенхема
+void canvas_draw_line(Canvas* canvas, int x1, int y1, int x2, int y2, SDL_Color color) { // Р°Р»РіРѕСЂРёС‚Рј Р‘СЂРµР·РµРЅС…РµРјР°
     int dx = abs(x2 - x1);
     int dy = abs(y2 - y1);
-    // направление движения смотрим: 1 = вправо, -1 = влево
+    // РЅР°РїСЂР°РІР»РµРЅРёРµ РґРІРёР¶РµРЅРёСЏ СЃРјРѕС‚СЂРёРј: 1 = РІРїСЂР°РІРѕ, -1 = РІР»РµРІРѕ
     int sx = (x1 < x2) ? 1 : -1;
     int sy = (y1 < y2) ? 1 : -1;
     int err = dx - dy;
@@ -89,7 +89,7 @@ Canvas* canvas_load(const char* filename) {
     SDL_Surface* surface = SDL_LoadBMP(filename);
     if (!surface) return NULL;
 
-    // конвертируем в 32-битный формат с альфа-каналом
+    // РєРѕРЅРІРµСЂС‚РёСЂСѓРµРј РІ 32-Р±РёС‚РЅС‹Р№ С„РѕСЂРјР°С‚ СЃ Р°Р»СЊС„Р°-РєР°РЅР°Р»РѕРј
     SDL_Surface* converted = SDL_CreateRGBSurface(0, surface->w, surface->h, 32,
         0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000);
     SDL_BlitSurface(surface, NULL, converted, NULL);

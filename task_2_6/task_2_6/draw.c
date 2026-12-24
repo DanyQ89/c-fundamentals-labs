@@ -1,4 +1,4 @@
-#include "types.h"
+﻿#include "types.h"
 #include "constants.h"
 #include <SDL.h>
 #include <stdio.h>
@@ -153,7 +153,7 @@ void show_window(SDL_Renderer* ren) {
     SDL_RenderPresent(ren);
 }
 
-void draw_meow(Canvas* canvas, Editor* editor, int x, int y) {
+void draw_editor(Canvas* canvas, Editor* editor, int x, int y) {
 
 
     int canvas_x = x - CANVAS_X;
@@ -183,3 +183,4 @@ void draw_meow(Canvas* canvas, Editor* editor, int x, int y) {
     }
 
 }
+

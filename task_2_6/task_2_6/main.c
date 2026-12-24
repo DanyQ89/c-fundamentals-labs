@@ -1,4 +1,4 @@
-#include <stdio.h>
+﻿#include <stdio.h>
 #include <SDL.h>
 #include <SDL_ttf.h>
 #include "types.h"
@@ -15,7 +15,7 @@ App SystemOpen() {
 
 
 
-    // окно
+    // РѕРєРЅРѕ
 
     app.window = SDL_CreateWindow(
         "Meow meow",
@@ -28,7 +28,7 @@ App SystemOpen() {
         0
     );
 
-    // создает для ускорения работы окна и показывает его
+    // СЃРѕР·РґР°РµС‚ РґР»СЏ СѓСЃРєРѕСЂРµРЅРёСЏ СЂР°Р±РѕС‚С‹ РѕРєРЅР° Рё РїРѕРєР°Р·С‹РІР°РµС‚ РµРіРѕ
     Uint32 render_flags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC;
     //Uint32 render_flags = SDL_RENDERER_PRESENTVSYNC;
 
@@ -36,7 +36,7 @@ App SystemOpen() {
         render_flags);
 
     if (app.window == NULL || app.renderer == NULL) {
-        printf("Ошибка при создании файла");
+        printf("РћС€РёР±РєР° РїСЂРё СЃРѕР·РґР°РЅРёРё С„Р°Р№Р»Р°");
         return app;
     }
     return app;

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #ifndef TYPES_H
 #define TYPES_H
 
@@ -67,15 +67,15 @@ typedef struct {
 } Canvas;
 
 typedef struct {
-    int tool;           // 0=карандаш, 1=ластик, 2=линия, 3=прямоугольник, 4=окружность, 5=заливка
-    int size;           // размер кисти
-    int eraser_size;    // размер ластика
-    SDL_Color color;    // текущий цвет
-    int start_x, start_y;   // начальная точка для фигур
-    int end_x, end_y;       // конечная точка для фигур
-    bool is_drawing;        // рисуем ли сейчас
-    bool drawing_shape;     // рисуем ли фигуру
-    Canvas* temp_canvas; // для рисования фигур канвас
+    int tool;           // 0=РєР°СЂР°РЅРґР°С€, 1=Р»Р°СЃС‚РёРє, 2=Р»РёРЅРёСЏ, 3=РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРє, 4=РѕРєСЂСѓР¶РЅРѕСЃС‚СЊ, 5=Р·Р°Р»РёРІРєР°
+    int size;           // СЂР°Р·РјРµСЂ РєРёСЃС‚Рё
+    int eraser_size;    // СЂР°Р·РјРµСЂ Р»Р°СЃС‚РёРєР°
+    SDL_Color color;    // С‚РµРєСѓС‰РёР№ С†РІРµС‚
+    int start_x, start_y;   // РЅР°С‡Р°Р»СЊРЅР°СЏ С‚РѕС‡РєР° РґР»СЏ С„РёРіСѓСЂ
+    int end_x, end_y;       // РєРѕРЅРµС‡РЅР°СЏ С‚РѕС‡РєР° РґР»СЏ С„РёРіСѓСЂ
+    bool is_drawing;        // СЂРёСЃСѓРµРј Р»Рё СЃРµР№С‡Р°СЃ
+    bool drawing_shape;     // СЂРёСЃСѓРµРј Р»Рё С„РёРіСѓСЂСѓ
+    Canvas* temp_canvas; // РґР»СЏ СЂРёСЃРѕРІР°РЅРёСЏ С„РёРіСѓСЂ РєР°РЅРІР°СЃ
 } Editor;
 
 #endif

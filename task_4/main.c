@@ -1,4 +1,4 @@
-#include <SDL.h>
+﻿#include <SDL.h>
 //#include <SDL_images.h>
 //#include <SDL_timer.h>
 #include <stdio.h>
@@ -17,7 +17,7 @@
 //    
 //}
 
-void pre_meow_be_ready(SDL_Renderer* ren) {
+void draw_chessboard(SDL_Renderer* ren) {
     SDL_SetRenderDrawColor(ren, 0, 0, 0, 0);
     SDL_RenderClear(ren);
     SDL_SetRenderDrawColor(ren, 255, 255, 255, 255);
@@ -52,7 +52,7 @@ void pre_meow_be_ready(SDL_Renderer* ren) {
 }
 
 
-void meeeeeeooooow_ohhhyeah(SDL_Renderer* ren, int yes_or_no,int k, int l,int m,int n) {
+void draw_chessboard_result(SDL_Renderer* ren, int yes_or_no,int k, int l,int m,int n) {
 
 
     SDL_SetRenderDrawColor(ren, 0, 0, 0, 0);
@@ -119,7 +119,7 @@ int main() {
         return 1;
     }
 
-    // окно
+    // РѕРєРЅРѕ
     int width = width_squares * square_size;
     int height = height_squares * square_size;
     SDL_Window* win = SDL_CreateWindow(
@@ -132,13 +132,13 @@ int main() {
     );
 
 
-    // создает для ускорения работы окна и показывает его
+    // СЃРѕР·РґР°РµС‚ РґР»СЏ СѓСЃРєРѕСЂРµРЅРёСЏ СЂР°Р±РѕС‚С‹ РѕРєРЅР° Рё РїРѕРєР°Р·С‹РІР°РµС‚ РµРіРѕ
     Uint32 render_flags = SDL_RENDERER_ACCELERATED;
     SDL_Renderer* ren = SDL_CreateRenderer(win, -1,
         render_flags);
 
 
-    pre_meow_be_ready(ren);
+    draw_chessboard(ren);
     
     int k = 0, l = 0, m = 0, n = 0, have = 0;
 
@@ -150,13 +150,13 @@ int main() {
     bool running = true;
     SDL_Event event;
     while (running) {
-        while (SDL_PollEvent(&event)) { // любое событие
-            if (event.type == SDL_QUIT) running = false; // крестик
-            if (event.type == SDL_KEYDOWN) { // если любая нажата
-                if (SDL_GetModState() & KMOD_CTRL) { // и ctrl (сложно чисто отдельно)
+        while (SDL_PollEvent(&event)) { // Р»СЋР±РѕРµ СЃРѕР±С‹С‚РёРµ
+            if (event.type == SDL_QUIT) running = false; // РєСЂРµСЃС‚РёРє
+            if (event.type == SDL_KEYDOWN) { // РµСЃР»Рё Р»СЋР±Р°СЏ РЅР°Р¶Р°С‚Р°
+                if (SDL_GetModState() & KMOD_CTRL) { // Рё ctrl (СЃР»РѕР¶РЅРѕ С‡РёСЃС‚Рѕ РѕС‚РґРµР»СЊРЅРѕ)
                     running = false;
                 }
-                if (event.key.keysym.sym == SDLK_RETURN) { // если ретурн просто нажали
+                if (event.key.keysym.sym == SDLK_RETURN) { // РµСЃР»Рё СЂРµС‚СѓСЂРЅ РїСЂРѕСЃС‚Рѕ РЅР°Р¶Р°Р»Рё
                     running = false;
                 }
 
@@ -189,7 +189,7 @@ int main() {
                     }
 
 
-                    meeeeeeooooow_ohhhyeah(ren, yes_or_no, k, l, m, n);
+                    draw_chessboard_result(ren, yes_or_no, k, l, m, n);
                     have = 0;
                     k = 0;
                     l = 0;
@@ -213,10 +213,11 @@ int main() {
         }
     }
 
-    // если убрать то нагружаю память проги будут тормозить из за неочистки
+    // РµСЃР»Рё СѓР±СЂР°С‚СЊ С‚Рѕ РЅР°РіСЂСѓР¶Р°СЋ РїР°РјСЏС‚СЊ РїСЂРѕРіРё Р±СѓРґСѓС‚ С‚РѕСЂРјРѕР·РёС‚СЊ РёР· Р·Р° РЅРµРѕС‡РёСЃС‚РєРё
     SDL_DestroyRenderer(ren);
     SDL_DestroyWindow(win);
     SDL_Quit();
 
     return 0;
 }
+

@@ -1,4 +1,4 @@
-#include <string.h>
+﻿#include <string.h>
 #include <stdbool.h>
 #include <windows.h>
 #include "types.h"
@@ -25,7 +25,7 @@ char* open_file_dialog(void) {
 				{ L"BMP Files", L"*.bmp" },
 				{ L"All Files", L"*.*" }
 			};
-			pFileOpen->lpVtbl->SetFileTypes(pFileOpen, 2, filters); // устанавливаем фильтры типов файлов
+			pFileOpen->lpVtbl->SetFileTypes(pFileOpen, 2, filters); // СѓСЃС‚Р°РЅР°РІР»РёРІР°РµРј С„РёР»СЊС‚СЂС‹ С‚РёРїРѕРІ С„Р°Р№Р»РѕРІ
 			pFileOpen->lpVtbl->SetFileTypeIndex(pFileOpen, 1); 
 
 			hr = pFileOpen->lpVtbl->Show(pFileOpen, NULL);
@@ -34,7 +34,7 @@ char* open_file_dialog(void) {
 				hr = pFileOpen->lpVtbl->GetResult(pFileOpen, &pItem);
 				if (SUCCEEDED(hr)) {
 					PWSTR pszFilePath = NULL;
-					hr = pItem->lpVtbl->GetDisplayName(pItem, SIGDN_FILESYSPATH, &pszFilePath); // получаем полный путь файла
+					hr = pItem->lpVtbl->GetDisplayName(pItem, SIGDN_FILESYSPATH, &pszFilePath); // РїРѕР»СѓС‡Р°РµРј РїРѕР»РЅС‹Р№ РїСѓС‚СЊ С„Р°Р№Р»Р°
 					if (SUCCEEDED(hr)) {
 						int len = WideCharToMultiByte(CP_ACP, 0, pszFilePath, -1, NULL, 0, NULL, NULL);
 						char* result = (char*)malloc(len);
@@ -272,3 +272,4 @@ char* find_button(Canvas** canvas, Editor* editor, int x, int y, Menu* menu) {
 
 	return "None";
 }
+
