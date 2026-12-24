@@ -1,12 +1,11 @@
-#include "header.h"
 #include <stdbool.h>
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
-#include "../meow/meow/logic.h"
-#include "../meow/meow/types.h"
-#include "../meow/meow/constants.h"
-#include "../meow/meow/draw.h"
+#include "meow/logic.h"
+#include "meow/types.h"
+#include "meow/constants.h"
+#include "meow/draw.h"
 
 BallList reset_balls(BlockList* blocks) {
     BallList balls = { 0 };

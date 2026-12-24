@@ -3,14 +3,15 @@
 #include <stdbool.h>
 #include <ctype.h>
 #include <assert.h>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <locale.h>
-#include "header.h"
 #include <SDL.h>
 #include <stdlib.h>
-#include "../meow/meow/parsing.h"
-#include "../meow/meow/types.h"
-#include "../meow/meow/constants.h"
+#include "meow/parsing.h"
+#include "meow/types.h"
+#include "meow/constants.h"
 
 char* trim(char* str) {
 	while (*str && (*str == ' ' || *str == '\t')) {

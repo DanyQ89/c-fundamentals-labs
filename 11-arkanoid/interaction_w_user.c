@@ -1,9 +1,8 @@
 #include <SDL.h>
-#include "header.h"
-#include "../meow/meow/types.h"
-#include "../meow/meow/constants.h"
-#include "../meow/meow/parsing.h"
-#include "../meow/meow/main.h"
+#include "meow/types.h"
+#include "meow/constants.h"
+#include "meow/parsing.h"
+#include "meow/main.h"
 
 Command_pressed get_command(const Uint8* keystate) {
     Command_pressed cmd = { 0 };

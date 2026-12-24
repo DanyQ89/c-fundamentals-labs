@@ -3,13 +3,15 @@
 #include <stdbool.h>
 #include <ctype.h>
 #include <assert.h>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <locale.h>
 #include <SDL.h>
 #include <SDL_ttf.h>
-#include "../meow/meow/main.h"
-#include "../meow/meow/types.h"
-#include "../meow/meow/constants.h"
+#include "meow/main.h"
+#include "meow/types.h"
+#include "meow/constants.h"
 
 App SystemOpen() {
     App app = { NULL, NULL };

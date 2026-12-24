@@ -1,9 +1,8 @@
-#include "header.h"
 #include <SDL.h>
 #include <SDL_ttf.h>
-#include "../meow/meow/draw.h"
-#include "../meow/meow/types.h"
-#include "../meow/meow/constants.h"
+#include "meow/draw.h"
+#include "meow/types.h"
+#include "meow/constants.h"
 
 #define COLOR_RENDER_R 181
 #define COLOR_RENDER_G 101
